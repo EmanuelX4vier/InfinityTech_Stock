@@ -1,0 +1,30 @@
+package com.infinity.crud.enums;
+
+public enum ProductCategory {
+    CIMENTO,
+    AREIA,
+    BRITA,
+    TIJOLOS_BLOCOS,
+    TELHAS,
+    MADEIRAS,
+    FERRAGENS,
+    ACO,
+    TUBOS_CONEXOES,
+    ELETRICA,
+    HIDRAULICA,
+    TINTAS,
+    PINTURA,
+    IMPERMEABILIZANTES,
+    LOUCAS_METALICAS,
+    METAIS,
+    PISOS_REVESTIMENTOS,
+    FERRAMENTAS_MANUAIS,
+    FERRAMENTAS_ELETRICAS,
+    EQUIPAMENTOS,
+    EPI,
+    JARDINAGEM,
+    FIXADORES,
+    QUIMICOS,
+    ACESSORIOS,
+    OUTROS
+}

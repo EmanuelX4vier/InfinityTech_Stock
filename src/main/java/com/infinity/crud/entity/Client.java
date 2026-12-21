@@ -5,7 +5,7 @@ import lombok.*;
 import java.time.LocalDateTime;
 import java.util.List;
 
-@Entity //Diz ao banco que isto é uma tabela.
+@Entity
 @Table(name = "clients")
 @Getter
 @Setter
@@ -14,28 +14,29 @@ import java.util.List;
 @Builder
 public class Client {
 
-    @Id //Define que isto é a chave primária.
+    @Id
+    @Setter(AccessLevel.NONE)
     @GeneratedValue(strategy = GenerationType.IDENTITY) //Diz ao banco que esse ID deve ser gerado automaticamente.
     private Long id;
 
     @Column(nullable = false)
-    private String nome;
+    private String name;
 
     @Column(nullable = false)
-    private String telefone;
+    private String phone;
 
     @Column(nullable = false)
-    private String endereco;
+    private String address;
 
     @OneToMany(mappedBy = "client")
-    private List<Equip> equips;
+    private List<Budget> budgets;
 
-    @Column(name = "data_cadastro", nullable = false, updatable = false)
-    private LocalDateTime dataCadastro;
+    @Column(name = "register_date", nullable = false, updatable = false)
+    private LocalDateTime register;
 
-    @PrePersist //Ele roda antes do hibernate no banco.
-    private void registrarCadastro(){
-        this.dataCadastro = LocalDateTime.now();
+    @PrePersist
+    private void registerDate(){
+        this.register = LocalDateTime.now();
     }
 
 }
